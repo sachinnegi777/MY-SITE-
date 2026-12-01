@@ -1,16 +1,212 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sachin Negi</title>
-  <style>
-    body { background:#0d0d0d; color:#fff; font-family:Arial; text-align:center; padding-top:120px; }
-    h1 { font-size:48px; color:#F5C518; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sachin Negi</title>
+<meta name="description" content="A slow corner of the internet. Thoughts on discipline, the mountains, the city and building a life on purpose.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Sachin Negi">
+<meta property="og:description" content="You didn't land here by accident. Stay a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;600;800&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ====== THEME — change colours here ====== */
+  :root{
+    --void:#000000;      /* background */
+    --graphite:#1a1b1f;  /* grey panels */
+    --smoke:#0f1012;     /* dark grey */  /* raised surfaces */
+    --line:#2f3238;      /* hairlines */
+    --ash:#7d8188;       /* muted text */
+    --bone:#eceef1;      /* main text */
+    --neon:#39ff88;      /* the one neon colour */
+    --display:"Big Shoulders Display", Impact, sans-serif;
+    --body:"Hanken Grotesk", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--void) radial-gradient(120% 60% at 50% 0%,#1d1e23 0%,#000 60%) no-repeat;color:var(--bone);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  a:focus-visible{outline:2px solid var(--neon);outline-offset:4px}
+  ::selection{background:var(--neon);color:#000}
+
+  /* film grain over everything */
+  body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 1s steps(4) infinite}
+  @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+
+  .wrap{width:min(1100px,90vw);margin:0 auto}
+
+  /* ====== HERO ====== */
+  .hero{min-height:100svh;display:grid;place-items:center;padding-bottom:18vh;position:relative;overflow:hidden;text-align:center}
+  .ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:30vh}
+  .ridge path{fill:none;stroke:var(--neon);stroke-width:1.6;filter:drop-shadow(0 0 6px var(--neon)) drop-shadow(0 0 18px rgba(57,255,136,.5));
+    stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 3.2s cubic-bezier(.6,0,.2,1) .4s forwards}
+  .ridge .far{stroke:var(--line);filter:none;stroke-width:1;animation-delay:0s;animation-duration:2.6s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .hero::before{content:"";position:absolute;width:70vw;height:50vh;left:15vw;top:20vh;background:radial-gradient(closest-side,rgba(57,255,136,.18),transparent);filter:blur(20px);pointer-events:none}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,11vw,9.5rem);line-height:.88;letter-spacing:-.01em;text-transform:uppercase;position:relative;z-index:2;
+    opacity:0;animation:rise 1.6s ease 2.6s forwards}
+  .hero p{color:var(--ash);margin-top:1.4rem;font-size:1.05rem;opacity:0;animation:rise 1.4s ease 3.4s forwards;position:relative;z-index:2}
+  .cue{position:absolute;bottom:4vh;z-index:2;left:50%;transform:translateX(-50%);color:var(--ash);font-size:.85rem;opacity:0;animation:rise 1s ease 4.2s forwards}
+  .cue::after{content:"";display:block;width:1px;height:42px;margin:.7rem auto 0;background:linear-gradient(var(--neon),transparent);animation:drip 2s ease-in-out infinite}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .cue{transform:translateX(-50%)}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ====== MANIFESTO (words light up as you scroll) ====== */
+  .manifesto{height:260vh;position:relative}
+  .manifesto .stick{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+  .manifesto p{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,4.2vw,3.6rem);line-height:1.06;text-transform:uppercase;max-width:24ch}
+  .manifesto .w{color:#24262b;transition:color .25s, text-shadow .25s}
+  .manifesto .w.on{color:var(--bone)}
+  .manifesto .w.hot.on{color:var(--neon);text-shadow:0 0 22px rgba(57,255,136,.55)}
+
+  /* ====== BELIEFS ====== */
+  section.block{padding:22vh 0}
+  .pov{background:var(--smoke);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kicker{color:var(--neon);font-size:1rem;margin-bottom:3rem}
+  .beliefs{list-style:none;border-top:1px solid var(--line)}
+  .beliefs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem;padding:2.6rem 0;border-bottom:1px solid var(--line)}
+  .beliefs li{position:relative}
+  .beliefs li::before{content:"";position:absolute;left:-1.6rem;top:3.1rem;width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon)}
+  .beliefs h3{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1;text-transform:uppercase}
+  .beliefs p{color:var(--ash);max-width:46ch}
+  .beliefs li:hover h3{color:var(--neon)}
+
+  /* ====== A DAY ====== */
+  .day{background:linear-gradient(180deg,var(--graphite),var(--smoke))}
+  .day h2,.reveal h2{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7vw,6rem);line-height:.9;text-transform:uppercase;margin-bottom:4rem}
+  .timeline{list-style:none;position:relative;padding-left:2rem}
+  .timeline::before{content:"";position:absolute;left:0;top:.6rem;bottom:.6rem;width:2px;background:linear-gradient(var(--line),var(--neon),var(--line));box-shadow:0 0 12px rgba(57,255,136,.5)}
+  .timeline li{position:relative;display:grid;grid-template-columns:7rem 1fr;gap:1.5rem;padding:1.3rem 0}
+  .timeline li::before{content:"";position:absolute;left:calc(-2rem - 4px);top:1.95rem;width:9px;height:9px;border-radius:50%;background:var(--void);border:1px solid var(--ash)}
+  .timeline li.now::before{background:var(--neon);border-color:var(--neon);box-shadow:0 0 12px var(--neon)}
+  .timeline time{font-family:var(--display);font-weight:600;font-size:1.6rem;color:var(--ash)}
+  .timeline strong{display:block;font-weight:500;font-size:1.15rem}
+  .timeline span{color:var(--ash)}
+
+  /* ====== REVEAL ====== */
+  .reveal{min-height:100svh;display:flex;align-items:center;text-align:left}
+  .reveal .small{color:var(--ash);margin-bottom:1rem}
+  .reveal h2{margin-bottom:2rem}
+  .reveal .name{color:var(--neon);text-shadow:0 0 30px rgba(57,255,136,.45)}
+  .reveal .lede{max-width:52ch;font-size:1.15rem;margin-bottom:3rem}
+  .links{display:flex;flex-wrap:wrap;gap:1rem}
+  .links a{text-decoration:none;padding:.9rem 1.5rem;border:1px solid rgba(57,255,136,.45);background:var(--graphite);border-radius:999px;font-weight:500;transition:border-color .2s, box-shadow .2s, color .2s}
+  .links a:hover,.links a:focus-visible{border-color:var(--neon);color:var(--neon);box-shadow:0 0 18px rgba(57,255,136,.35)}
+  footer{padding:3rem 0;color:var(--ash);font-size:.9rem;background:var(--smoke);border-top:1px solid var(--neon);box-shadow:0 -1px 18px rgba(57,255,136,.35)}
+  .glow{position:fixed;width:420px;height:420px;left:0;top:0;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(closest-side,rgba(57,255,136,.12),transparent);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
+  @media (hover:hover){body:hover .glow{opacity:1}}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  @media (max-width:720px){
+    body{font-size:17px}
+    .beliefs li{grid-template-columns:1fr;gap:.8rem}
+    .timeline li{grid-template-columns:1fr;gap:.2rem}
+    .manifesto{height:220vh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .hero h1,.hero p,.cue{opacity:1}
+    .ridge path{stroke-dashoffset:0}
+    .manifesto{height:auto}.manifesto .stick{position:static;height:auto;padding:20vh 0}
+    .manifesto .w{color:var(--bone)}
+  }
+</style>
 </head>
 <body>
-  <h1>Hey its me sasshhhh</h1>
-  <p>Digital Marketer • Builder • Gurugram</p>
+<div class="glow" aria-hidden="true"></div>
+
+<!-- ====== 1. HERO ====== -->
+<header class="hero">
+  <svg class="ridge" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <path class="far" d="M0 250 L120 190 L210 220 L330 140 L430 200 L540 120 L650 180 L760 90 L880 170 L990 110 L1110 190 L1230 130 L1340 200 L1440 160"/>
+    <path d="M0 280 L90 240 L180 260 L300 170 L380 215 L470 150 L560 205 L690 60 L780 160 L860 120 L960 210 L1060 140 L1180 230 L1290 170 L1440 250"/>
+  </svg>
+  <div>
+    <h1>You didn't land<br>here by accident.</h1>
+    <p>Stay a minute.</p>
+  </div>
+  <div class="cue">Scroll slowly</div>
+</header>
+
+<!-- ====== 2. MANIFESTO — edit the text, keep *stars* around words you want in neon ====== -->
+<section class="manifesto" aria-label="Manifesto">
+  <div class="stick wrap">
+    <p id="manifesto">I grew up where the *mountains* decide your pace. Now I live where the city decides it for you. Somewhere between the two, I'm learning to choose my *own*. Less noise. More *reps*. Build quietly and let the work speak.</p>
+  </div>
+</section>
+
+<!-- ====== 3. POV / BELIEFS — your point of view on the world ====== -->
+<section class="block pov">
+  <div class="wrap">
+    <p class="kicker">A few things I believe, for now.</p>
+    <ul class="beliefs">
+      <li><h3>Discipline is freedom</h3><p>Motivation shows up when it wants. Discipline shows up at 5 am. I'd rather be the guy who shows up.</p></li>
+      <li><h3>Roots over trends</h3><p>Pahadi blood, city hustle. Trends change every week; where you come from doesn't. That's what keeps me steady.</p></li>
+      <li><h3>Build in silence</h3><p>Not everything needs a post. Some things need a year of quiet work before anyone sees them.</p></li>
+      <li><h3>Real over perfect</h3><p>No filters on the journey. Bad days, small wins, wrong turns. It all counts.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====== 4. A DAY — your lifestyle (times are a real sequence) ====== -->
+<section class="block day">
+  <div class="wrap">
+    <h2>A day,<br>roughly.</h2>
+    <ol class="timeline">
+      <li><time>05:30</time><div><strong>Wake up before the city</strong><span>Phone stays face down. Water, stretch, think.</span></div></li>
+      <li><time>06:30</time><div><strong>Train</strong><span>Home workout. Nothing fancy, just consistent.</span></div></li>
+      <li class="now"><time>10:00</time><div><strong>Work</strong><span>Marketing, ideas, a hundred calls. Making things grow.</span></div></li>
+      <li><time>20:00</time><div><strong>Build the next thing</strong><span>Content, side projects, this site.</span></div></li>
+      <li><time>23:00</time><div><strong>Reflect</strong><span>What worked, what didn't. Sleep. Repeat.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ====== 5. REVEAL — who you are, at the end ====== -->
+<section class="reveal">
+  <div class="wrap">
+    <p class="small">Oh, and the person behind all this?</p>
+    <h2>I'm <span class="name">Sachin</span>.</h2>
+    <p class="lede">Marketer by day, builder by night, pahadi forever. Based in Gurugram, documenting the journey as it happens. If something here hit home, say hi.</p>
+    <nav class="links" aria-label="Contact">
+      <a href="https://instagram.com/with.sasshhh" target="_blank" rel="noopener">Instagram @with.sasshhh</a>
+      <a href="https://www.linkedin.com/in/sachin-negi-" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:hello@example.com">Email me</a>
+    </nav>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Chapter one. More coming.</span><span>© 2026 Sachin Negi</span></div>
+</footer>
+
+<script>
+  // Split manifesto into words; *word* becomes neon
+  const m = document.getElementById('manifesto');
+  m.innerHTML = m.textContent.split(/\s+/).map(w => {
+    const hot = /^\*.*\*[.,]?$/.test(w);
+    return `<span class="w${hot ? ' hot' : ''}">${w.replace(/\*/g,'')}</span>`;
+  }).join(' ');
+  const words = [...m.querySelectorAll('.w')];
+  const sec = document.querySelector('.manifesto');
+  function light(){
+    const r = sec.getBoundingClientRect();
+    const total = sec.offsetHeight - innerHeight;
+    const p = Math.min(Math.max(-r.top / (total * 0.85), 0), 1);
+    const n = Math.round(p * words.length);
+    words.forEach((w,i) => w.classList.toggle('on', i < n));
+  }
+  const g=document.querySelector('.glow');
+  addEventListener('pointermove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('scroll', () => requestAnimationFrame(light), {passive:true});
+    light();
+  }
+</script>
 </body>
 </html>
