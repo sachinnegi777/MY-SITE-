@@ -83,7 +83,7 @@
 
   /* ====== ABOUT + PHOTO ====== */
   .about{padding:22vh 0 18vh}
-  .about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5rem;align-items:center}
+  .about .wrap{display:block}.about .wrap>div{max-width:920px}
   .photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:900/1527;max-height:86vh;margin-inline:auto;width:100%;max-width:460px;
     box-shadow:0 0 0 1px var(--line),0 0 60px rgba(var(--neon-rgb),.12)}
   .photo img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.08) brightness(.95);transform:scale(var(--s,1.12));transition:filter .5s}
@@ -137,7 +137,7 @@
   /* ====== FULL-SCREEN PHOTO ====== */
   .full{height:180vh;position:relative;background:#000}
   .full .stick{position:sticky;top:0;height:100svh;overflow:hidden}
-  .full .bg{position:absolute;inset:0;background:url(me.jpg) center 50%/cover no-repeat;filter:grayscale(1) contrast(1.25) brightness(.62);transform:scale(var(--z,1.25));will-change:transform}
+  .full .bg{position:absolute;inset:0;background:url(me.JPG) center 50%/cover no-repeat;filter:grayscale(1) contrast(1.25) brightness(.62);transform:scale(var(--z,1.25));will-change:transform}
   .full .stick::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 55% at 50% 45%,transparent 30%,rgba(0,0,0,.85) 100%),linear-gradient(180deg,rgba(0,0,0,.6),transparent 25%,transparent 70%,#000)}
   .full .stick::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(var(--neon-rgb),.9);mix-blend-mode:multiply;opacity:.18}
   .big-type{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.82;pointer-events:none}
@@ -270,13 +270,22 @@
   </div>
 </section>
 
+<!-- ====== FULL-SCREEN PHOTO + TYPE ====== -->
+<section class="full" aria-label="Different angle, same fire">
+  <div class="stick">
+    <div class="bg" role="img" aria-label="Sachin, photographed from above, looking up"></div>
+    <div class="big-type" aria-hidden="true">
+      <span class="l1">Different</span>
+      <span class="l2">angle.</span>
+      <span class="l3">Same fire.</span>
+    </div>
+    <div class="cap"><span>Duniya ko thoda alag angle se dekhta hoon.</span><span>Sachin Negi · Gurugram</span></div>
+  </div>
+</section>
+
 <!-- ====== ABOUT + PHOTO ====== -->
 <section class="about" id="about">
   <div class="wrap">
-    <figure class="photo">
-      <img src="me.jpg" alt="Sachin Negi in a hoodie, photographed from above looking up at the camera" loading="lazy">
-      <figcaption>Pahadi roots. City hustle.</figcaption>
-    </figure>
     <div>
       <span class="label">About</span>
       <p class="big">I'm Sachin. A marketer who builds. <em>Ads, websites, expos, packaging, dealer networks and my own brands. I like owning the whole journey, from the first idea to the first sale.</em></p>
@@ -325,19 +334,6 @@
       <li><span class="status">Founder</span><h3>Emric Agency<small>Digital marketing agency</small></h3><p>Ads, SEO and websites for growing businesses.</p><span class="num">Agency<small>emricagency.online</small></span></li>
       <li><span class="status">Founder</span><h3>Blackycop.in<small>Men's fashion D2C</small></h3><p>Brand, WooCommerce store, content and Meta Ads, built from scratch.</p><span class="num">D2C<small>blackycop.in</small></span></li>
     </ul>
-  </div>
-</section>
-
-<!-- ====== FULL-SCREEN PHOTO + TYPE ====== -->
-<section class="full" aria-label="Different angle, same fire">
-  <div class="stick">
-    <div class="bg" role="img" aria-label="Sachin, photographed from above, looking up"></div>
-    <div class="big-type" aria-hidden="true">
-      <span class="l1">Different</span>
-      <span class="l2">angle.</span>
-      <span class="l3">Same fire.</span>
-    </div>
-    <div class="cap"><span>Duniya ko thoda alag angle se dekhta hoon.</span><span>Sachin Negi · Gurugram</span></div>
   </div>
 </section>
 
@@ -413,8 +409,7 @@
   const light=()=>{const r=sec.getBoundingClientRect(),t=sec.offsetHeight-innerHeight,p=Math.min(Math.max(-r.top/(t*.85),0),1),n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n))};
   const full=document.querySelector('.full'),fbg=full.querySelector('.bg');
   const drive=()=>{const r=full.getBoundingClientRect(),t=full.offsetHeight-innerHeight,p=Math.min(Math.max(-r.top/t,0),1);full.style.setProperty('--p',p.toFixed(3));fbg.style.setProperty('--z',(1.25-p*.2).toFixed(3))};
-  const ph=document.querySelector('.photo');
-  const zoom=()=>{const r=ph.getBoundingClientRect(),p=Math.min(Math.max(1-(r.top+r.height/2)/innerHeight,0),1);ph.style.setProperty('--s',(1.15-p*.15).toFixed(3))};
+  const zoom=()=>{};
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',()=>requestAnimationFrame(()=>{light();zoom();drive()}),{passive:true});light();zoom();drive()}
 </script>
 
