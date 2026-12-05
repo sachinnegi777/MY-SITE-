@@ -97,33 +97,56 @@
   .stats b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1;color:var(--bone)}
   .stats span{color:var(--ash);font-size:.9rem}
 
-  /* ====== EVERYTHING I DO ====== */
-  .roles{padding:18vh 0;background:var(--smoke);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .sec-h{font-family:var(--display);font-weight:800;font-size:clamp(3rem,8vw,7rem);line-height:.88;text-transform:uppercase;margin-bottom:3.5rem}
-  .roles ul{list-style:none;border-top:1px solid var(--line)}
-  .roles li{display:grid;grid-template-columns:7rem minmax(0,1.1fr) minmax(0,1.3fr);gap:2rem;padding:2rem 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .4s}
-  .roles li:hover{padding-left:.8rem}
-  .status{font-size:.8rem;font-weight:600;padding:.2rem .7rem;border-radius:999px;border:1px solid var(--line);color:var(--ash);justify-self:start}
-  .status.now{border-color:var(--neon);color:var(--neon);box-shadow:0 0 12px rgba(var(--neon-rgb),.3)}
-  .roles h3{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1;text-transform:uppercase;transition:color .3s}
-  .roles h3 small{display:block;font-family:var(--body);font-weight:500;font-size:.95rem;text-transform:none;color:var(--ash);margin-top:.5rem}
-  .roles li:hover h3{color:var(--neon)}
-  .roles p{color:var(--ash)}
-
-  /* ====== VOLTRA ====== */
-  .voltra{padding:20vh 0}
-  .v-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem;align-items:end;margin-bottom:3.5rem}
+  /* ====== VOLTRA (numbers) ====== */
+  .voltra{padding:20vh 0 14vh}
+  .sec-h{font-family:var(--display);font-weight:800;font-size:clamp(3rem,8vw,7rem);line-height:.88;text-transform:uppercase}
+  .v-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem;align-items:end;margin-bottom:3rem}
   .v-head p{color:var(--ash);max-width:40ch}
-  .v-head .role{color:var(--neon);font-weight:500;margin-bottom:.6rem;display:block}
-  .v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-  .v-card{background:var(--graphite);border:1px solid var(--line);border-radius:20px;padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;transition:border-color .3s,transform .3s}
-  .v-card:hover{border-color:rgba(var(--neon-rgb),.6);transform:translateY(-4px)}
-  .v-card.wide{grid-column:span 2}
-  .v-card b{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,4vw,3.6rem);line-height:.9;color:var(--neon);text-shadow:0 0 20px rgba(var(--neon-rgb),.35)}
-  .v-card h3{font-size:1.15rem;font-weight:600}
-  .v-card p{color:var(--ash);font-size:.95rem}
-  .v-card .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.6rem}
-  .v-card .chips span{font-size:.78rem;color:var(--bone);background:#26282d;border-radius:999px;padding:.15rem .65rem}
+  .role{color:var(--neon);font-weight:500;margin-bottom:.6rem;display:block}
+  .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+  .tile{background:var(--graphite);border:1px solid var(--line);border-radius:20px;padding:1.5rem 1.5rem 1.3rem;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;transition:border-color .3s,transform .3s}
+  .tile:hover{border-color:rgba(var(--neon-rgb),.6);transform:translateY(-4px)}
+  .tile.w2{grid-column:span 2}
+  .tile.hero-tile{grid-column:span 2;grid-row:span 2;background:radial-gradient(90% 80% at 20% 0%,rgba(var(--neon-rgb),.16),transparent 60%),var(--graphite)}
+  .tile b{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,4.4vw,4rem);line-height:.9;color:var(--bone)}
+  .tile.hero-tile b{font-size:clamp(4.5rem,9vw,8.5rem);color:var(--neon);text-shadow:0 0 30px rgba(var(--neon-rgb),.4)}
+  .tile h3{font-size:1.05rem;font-weight:600;margin-top:.8rem}
+  .tile p{color:var(--ash);font-size:.92rem;margin-top:.25rem}
+  .mini{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+  .mini span{color:var(--ash);font-size:.9rem}.mini strong{display:block;color:var(--bone);font-family:var(--display);font-size:1.8rem;font-weight:800;line-height:1}
+  .marquee{margin-top:1rem;border:1px solid var(--line);border-radius:999px;overflow:hidden;padding:.9rem 0;background:var(--smoke);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee .track{display:flex;gap:2.2rem;width:max-content;animation:slide 50s linear infinite;font-family:var(--display);font-weight:600;font-size:1.4rem;text-transform:uppercase;color:var(--ash)}
+  .marquee .track span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--neon);margin-left:2.2rem;vertical-align:middle;box-shadow:0 0 8px var(--neon)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ====== JOURNEY (previous work + freelance) ====== */
+  .journey{padding:18vh 0;background:var(--smoke);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .journey .sec-h{margin-bottom:3rem}
+  .jlist{list-style:none;border-top:1px solid var(--line)}
+  .jlist li{display:grid;grid-template-columns:7.5rem minmax(0,1fr) minmax(0,1.15fr) auto;gap:2rem;padding:1.8rem 0;border-bottom:1px solid var(--line);align-items:center;transition:padding .4s}
+  .jlist li:hover{padding-left:.8rem}
+  .status{font-size:.8rem;font-weight:600;padding:.2rem .7rem;border-radius:999px;border:1px solid var(--line);color:var(--ash);justify-self:start;white-space:nowrap}
+  .status.now{border-color:var(--neon);color:var(--neon);box-shadow:0 0 12px rgba(var(--neon-rgb),.3)}
+  .jlist h3{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1;text-transform:uppercase;transition:color .3s}
+  .jlist h3 small{display:block;font-family:var(--body);font-weight:500;font-size:.92rem;text-transform:none;color:var(--ash);margin-top:.45rem}
+  .jlist li:hover h3{color:var(--neon)}
+  .jlist p{color:var(--ash);font-size:.95rem}
+  .jlist .num{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,2.6vw,2.4rem);color:var(--neon);text-align:right;line-height:1;white-space:nowrap}
+  .jlist .num small{display:block;font-family:var(--body);font-weight:500;font-size:.78rem;color:var(--ash)}
+
+  /* ====== FULL-SCREEN PHOTO ====== */
+  .full{height:180vh;position:relative;background:#000}
+  .full .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+  .full .bg{position:absolute;inset:0;background:url(me.jpg) center 50%/cover no-repeat;filter:grayscale(1) contrast(1.25) brightness(.62);transform:scale(var(--z,1.25));will-change:transform}
+  .full .stick::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 55% at 50% 45%,transparent 30%,rgba(0,0,0,.85) 100%),linear-gradient(180deg,rgba(0,0,0,.6),transparent 25%,transparent 70%,#000)}
+  .full .stick::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(var(--neon-rgb),.9);mix-blend-mode:multiply;opacity:.18}
+  .big-type{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.82;pointer-events:none}
+  .big-type span{display:block;white-space:nowrap;font-size:clamp(4.5rem,17vw,17rem);will-change:transform}
+  .big-type .l1{color:var(--bone);mix-blend-mode:difference;transform:translateX(calc(var(--p,0) * -18vw + 6vw))}
+  .big-type .l2{color:transparent;-webkit-text-stroke:2px var(--neon);text-shadow:0 0 40px rgba(var(--neon-rgb),.45);text-align:right;transform:translateX(calc(var(--p,0) * 18vw - 6vw))}
+  .big-type .l3{color:var(--neon);text-shadow:0 0 30px rgba(var(--neon-rgb),.6);transform:rotate(180deg) translateX(calc(var(--p,0) * 14vw - 4vw));font-size:clamp(3rem,10vw,10rem);margin-top:2vh}
+  .full .cap{position:absolute;z-index:3;left:5vw;right:5vw;bottom:5vh;display:flex;justify-content:space-between;gap:1rem;color:var(--bone);font-size:.95rem;flex-wrap:wrap}
+  .full .cap span:last-child{color:var(--ash)}
 
   /* ====== WORK ====== */
   .work{padding:4vh 0 20vh}
@@ -183,20 +206,23 @@
 
   .touch-only{display:none}
   @media (hover:none){.mouse-only{display:none}.touch-only{display:inline}}
-  @media (max-width:1100px) and (min-width:821px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.v-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:1100px) and (min-width:821px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bento{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:820px){
     body{font-size:17px}
     .intro .wrap,.skills li{grid-template-columns:1fr;gap:1rem}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .about .wrap,.v-head{grid-template-columns:1fr;gap:3rem}
-    .v-grid{grid-template-columns:1fr}.v-card.wide{grid-column:auto}
-    .roles li{grid-template-columns:1fr;gap:.6rem}
+    .bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.w2,.tile.hero-tile{grid-column:1/-1}.tile.hero-tile{grid-row:auto}
+    .jlist li{grid-template-columns:1fr auto;gap:.6rem 1rem}.jlist li .status{grid-column:1/-1}.jlist li p{grid-column:1/-1}
+    .jlist li h3{grid-column:1}.jlist .num{grid-column:2;grid-row:2}
     .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
     .foot{grid-template-columns:1fr 1fr}
     .foot>div:first-child{grid-column:1/-1}
     .top nav .hide-sm{display:none}
   }
   @media (prefers-reduced-motion:reduce){
+    .full{height:auto}.full .stick{position:relative}
+    .marquee .track{animation:none;flex-wrap:wrap;width:auto;padding:0 1.5rem}
     *,*::before,*::after{animation:none!important;transition:none!important}
     .manifesto{height:auto}.manifesto .stick{position:static;height:auto;padding:20vh 0}
     .manifesto .w{color:var(--bone)}
@@ -220,13 +246,13 @@
   <div class="wrap">
     <ul>
       <li><a href="#top">Home</a></li>
-      <li><a href="#roles">What I do</a></li>
       <li><a href="#voltra">Voltra</a></li>
+      <li><a href="#journey">Journey</a></li>
       <li><a href="#work">Websites</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <div class="meta"><span>Gurugram, India</span><a href="https://instagram.com/with.sasshhh" target="_blank" rel="noopener">@with.sasshhh</a></div>
+    <div class="meta"><span>Gurugram, India</span><a href="https://www.linkedin.com/in/sachin-negi-" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
 </div>
 
@@ -248,56 +274,70 @@
 <section class="about" id="about">
   <div class="wrap">
     <figure class="photo">
-      <img src="me.JPG" alt="Sachin Negi in a hoodie, photographed from above looking up at the camera" loading="lazy">
-      <figcaption>Duniya ko thoda alag angle se dekhta hoon.</figcaption>
+      <img src="me.jpg" alt="Sachin Negi in a hoodie, photographed from above looking up at the camera" loading="lazy">
+      <figcaption>Pahadi roots. City hustle.</figcaption>
     </figure>
     <div>
       <span class="label">About</span>
       <p class="big">I'm Sachin. A marketer who builds. <em>Ads, websites, expos, packaging, dealer networks and my own brands. I like owning the whole journey, from the first idea to the first sale.</em></p>
       <div class="stats">
         <div><b>3+</b><span>years in digital marketing</span></div>
-        <div><b>9+</b><span>websites built</span></div>
-        <div><b>17+</b><span>expos planned for Voltra</span></div>
+        <div><b>1000s</b><span>of leads, across every brand I've run</span></div>
+        <div><b>28</b><span>expos for Voltra</span></div>
       </div>
       <a class="pill" href="#contact">Work with me</a>
     </div>
   </div>
 </section>
 
-<!-- ====== EVERYTHING I DO — edit roles here ====== -->
-<section class="roles" id="roles">
+<!-- ====== VOLTRA — numbers only (update as they grow) ====== -->
+<section class="voltra" id="voltra">
   <div class="wrap">
-    <h2 class="sec-h">Everything<br>I do</h2>
-    <ul>
-      <li><span class="status now">Now</span><h3>Marketing Head<small>Voltra Technologies, since April 2026</small></h3><p>Running marketing end to end for an energy storage and hybrid inverter brand: expos, ads, dealers, content, packaging and the website.</p></li>
-      <li><span class="status now">Now</span><h3>Creator<small>@with.sasshhh</small></h3><p>Fitness, mindset and real life, in Hinglish. Building in public, one reel at a time.</p></li>
-      <li><span class="status">Founder</span><h3>Emric Agency<small>Digital marketing agency</small></h3><p>Meta and Google Ads, SEO and websites for growing businesses.</p></li>
-      <li><span class="status">Founder</span><h3>Blackycop.in<small>Men's fashion D2C brand</small></h3><p>Built and ran an e-commerce brand from scratch: store, ads, content and orders.</p></li>
-      <li><span class="status">2023–26</span><h3>Digital Marketing Manager<small>Eventage, exhibitions &amp; events</small></h3><p>Marketing for trade expos, plus the websites behind many of them.</p></li>
-      <li><span class="status">Always</span><h3>Websites<small>WordPress, WooCommerce, custom</small></h3><p>Fast, clean sites that are easy to update. A few of them are listed below.</p></li>
+    <div class="v-head">
+      <div><span class="role">Marketing Head · since April 2026</span><h2 class="sec-h">Voltra</h2></div>
+      <p>Lithium batteries, hybrid inverters and energy storage, made in India. Eight months of marketing, in numbers.</p>
+    </div>
+    <div class="bento">
+      <div class="tile hero-tile">
+        <div><b>28</b><h3>Expos across India</h3><p>Stalls, standees, videos and dispatch, planned end to end. May 2026 to April 2027.</p></div>
+        <div class="mini"><div><strong>21</strong><span>cities</span></div><div><strong>13</strong><span>states</span></div><div><strong>500+</strong><span>sqm of stalls</span></div></div>
+      </div>
+      <div class="tile w2"><div><b>Pan-India</b><h3>Lead generation</h3><p>Meta lead campaigns reaching buyers in 30+ states, with every lead routed to the right sales owner by territory.</p></div></div>
+      <div class="tile"><div><b>58</b><h3>Dealer groups</h3><p>WhatsApp network, 13+ states</p></div></div>
+      <div class="tile"><div><b>8</b><h3>Launches</h3><p>New products at REI Expo 2026</p></div></div>
+      <div class="tile w2"><div><b>76</b><h3>Dealer shops in the branding drive</h3><p>Shop hoardings across Uttar Pradesh, with print vendors surveyed in 42 cities.</p></div></div>
+      <div class="tile"><div><b>10</b><h3>City roadshow</h3><p>Haryana Green Energy</p></div></div>
+      <div class="tile"><div><b>215</b><h3>Webinar sign-ups</h3><p>Technical sessions</p></div></div>
+    </div>
+    <div class="marquee" aria-label="Expo cities"><div class="track"><span>Lucknow</span><span>Greater Noida</span><span>Kochi</span><span>Pune</span><span>Chennai</span><span>Hyderabad</span><span>Coimbatore</span><span>Nagpur</span><span>Raipur</span><span>Goa</span><span>Kota</span><span>Bhopal</span><span>Indore</span><span>Thiruvananthapuram</span><span>Visakhapatnam</span><span>Varanasi</span><span>Patna</span><span>Jodhpur</span><span>Surat</span><span>Jaipur</span><span>Gandhinagar</span><span>Lucknow</span><span>Greater Noida</span><span>Kochi</span><span>Pune</span><span>Chennai</span><span>Hyderabad</span><span>Coimbatore</span><span>Nagpur</span><span>Raipur</span><span>Goa</span><span>Kota</span><span>Bhopal</span><span>Indore</span><span>Thiruvananthapuram</span><span>Visakhapatnam</span><span>Varanasi</span><span>Patna</span><span>Jodhpur</span><span>Surat</span><span>Jaipur</span><span>Gandhinagar</span></div></div>
+  </div>
+</section>
+
+<!-- ====== JOURNEY — previous work + freelance ====== -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <h2 class="sec-h">The journey</h2>
+    <ul class="jlist">
+      <li><span class="status now">Now</span><h3>Voltra<small>Marketing Head</small></h3><p>Expos, ads, dealers, packaging, content and the website, end to end.</p><span class="num">28<small>expos</small></span></li>
+      <li><span class="status">2023–26</span><h3>Eventage<small>Digital Marketing Manager</small></h3><p>Marketing for trade expos: lead campaigns that brought in thousands of leads, plus the websites behind them.</p><span class="num">9<small>websites</small></span></li>
+      <li><span class="status">Before</span><h3>Growthify Media<small>Social &amp; performance</small></h3><p>Client social accounts and Meta Ads. Grew Goodspace.ai's Instagram to 20.3K followers.</p><span class="num">1M+<small>organic reach</small></span></li>
+      <li><span class="status">Freelance</span><h3>Client work<small>Godrej Arista · Heart &amp; Rhythm Society · Team Unity India</small></h3><p>Lead-gen ads for real estate and healthcare, plus websites for event businesses.</p><span class="num">10+<small>campaigns</small></span></li>
+      <li><span class="status">Founder</span><h3>Emric Agency<small>Digital marketing agency</small></h3><p>Ads, SEO and websites for growing businesses.</p><span class="num">Agency<small>emricagency.online</small></span></li>
+      <li><span class="status">Founder</span><h3>Blackycop.in<small>Men's fashion D2C</small></h3><p>Brand, WooCommerce store, content and Meta Ads, built from scratch.</p><span class="num">D2C<small>blackycop.in</small></span></li>
     </ul>
   </div>
 </section>
 
-<!-- ====== VOLTRA WORK — edit numbers/text here ====== -->
-<section class="voltra" id="voltra">
-  <div class="wrap">
-    <div class="v-head">
-      <div><span class="role">Marketing Head · since April 2026</span><h2 class="sec-h" style="margin:0">Voltra</h2></div>
-      <p>Lithium batteries, hybrid inverters and energy storage. Here's what I've built for the brand so far.</p>
+<!-- ====== FULL-SCREEN PHOTO + TYPE ====== -->
+<section class="full" aria-label="Different angle, same fire">
+  <div class="stick">
+    <div class="bg" role="img" aria-label="Sachin, photographed from above, looking up"></div>
+    <div class="big-type" aria-hidden="true">
+      <span class="l1">Different</span>
+      <span class="l2">angle.</span>
+      <span class="l3">Same fire.</span>
     </div>
-    <div class="v-grid">
-      <div class="v-card wide"><b>REI Expo 2026</b><h3>India's biggest renewable energy show, Greater Noida</h3><p>Designed and ran a 48 sqm indoor stall plus an outdoor stall. Launched 8 new products. Voltra was the onsite branding partner.</p><div class="chips"><span>Stall design</span><span>Product launch</span><span>Logistics</span></div></div>
-      <div class="v-card"><b>17+</b><h3>Expos across India</h3><p>From Kochi to Pune, Patna, Surat and Chennai. Stalls, standees, videos and dispatch, all planned end to end.</p><div class="chips"><span>Events</span><span>Print</span></div></div>
-      <div class="v-card"><b>10</b><h3>City roadshow</h3><p>Haryana Green Energy Roadshow, ending in a summit and awards night.</p><div class="chips"><span>Events</span></div></div>
-      <div class="v-card"><b>57</b><h3>Dealer groups</h3><p>A WhatsApp network for dealers and distributors, with regular product updates and campaigns.</p><div class="chips"><span>Dealer marketing</span></div></div>
-      <div class="v-card"><b>1,700+</b><h3>Leads from one campaign</h3><p>A Meta Ads campaign for the 3kW inverter, plus regional-language product video ads.</p><div class="chips"><span>Meta Ads</span><span>Video</span></div></div>
-      <div class="v-card"><b>215</b><h3>Webinar sign-ups</h3><p>"Inside the Hybrid System" technical webinars for installers and dealers, in Hindi and English.</p><div class="chips"><span>Webinars</span></div></div>
-      <div class="v-card"><b>1,254 kWh</b><h3>Himachal BESS story</h3><p>A 10-post LinkedIn campaign on Voltra's battery storage project in Pangi Valley.</p><div class="chips"><span>LinkedIn</span><span>Content</span></div></div>
-      <div class="v-card"><b>Packaging</b><h3>Boxes for the product range</h3><p>Retail boxes for the NEXA inverters and AIO, plus wooden pallet boxes for large batteries.</p><div class="chips"><span>Packaging</span><span>Design</span></div></div>
-      <div class="v-card"><b>Branding</b><h3>Dealer shops &amp; hoardings</h3><p>Shop hoardings and signboards for dealers across Uttar Pradesh.</p><div class="chips"><span>Retail branding</span></div></div>
-      <div class="v-card wide"><b>voltra.in</b><h3>SEO-first website rebuild</h3><p>Audited the live site and planned a new one with proper page titles, product pages, a blog plan and structured data.</p><div class="chips"><span>Website</span><span>SEO</span></div></div>
-    </div>
+    <div class="cap"><span>Duniya ko thoda alag angle se dekhta hoon.</span><span>Sachin Negi · Gurugram</span></div>
   </div>
 </section>
 
@@ -344,7 +384,6 @@
     <div class="foot">
       <div><h4>Based in</h4><p>Gurugram, India<br>Roots in Uttarakhand</p></div>
       <div><h4>Social</h4><ul>
-        <li><a href="https://instagram.com/with.sasshhh" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://www.linkedin.com/in/sachin-negi-" target="_blank" rel="noopener">LinkedIn</a></li>
       </ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:hello@example.com">hello@example.com</a></li></ul></div>
@@ -372,9 +411,11 @@
   m.innerHTML=m.textContent.split(/\s+/).map(w=>`<span class="w${/^\*.*\*[.,]?$/.test(w)?' hot':''}">${w.replace(/\*/g,'')}</span>`).join(' ');
   const words=[...m.querySelectorAll('.w')],sec=document.querySelector('.manifesto');
   const light=()=>{const r=sec.getBoundingClientRect(),t=sec.offsetHeight-innerHeight,p=Math.min(Math.max(-r.top/(t*.85),0),1),n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n))};
+  const full=document.querySelector('.full'),fbg=full.querySelector('.bg');
+  const drive=()=>{const r=full.getBoundingClientRect(),t=full.offsetHeight-innerHeight,p=Math.min(Math.max(-r.top/t,0),1);full.style.setProperty('--p',p.toFixed(3));fbg.style.setProperty('--z',(1.25-p*.2).toFixed(3))};
   const ph=document.querySelector('.photo');
   const zoom=()=>{const r=ph.getBoundingClientRect(),p=Math.min(Math.max(1-(r.top+r.height/2)/innerHeight,0),1);ph.style.setProperty('--s',(1.15-p*.15).toFixed(3))};
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',()=>requestAnimationFrame(()=>{light();zoom()}),{passive:true});light();zoom()}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',()=>requestAnimationFrame(()=>{light();zoom();drive()}),{passive:true});light();zoom();drive()}
 </script>
 
 <!-- ====== 3D HERO (Three.js) ====== -->
